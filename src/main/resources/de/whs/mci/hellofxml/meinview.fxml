@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="de.whs.mci.hellofxml.Meinview"
+            prefHeight="400.0" prefWidth="600.0">
+
+
+
+    <Label text="Weinbestellung erfassen"
+           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 8px;"
+           AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"/>
+
+    <VBox spacing="8" style="-fx-padding: 10px;"
+          AnchorPane.topAnchor="35" AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="50">
+
+        <HBox spacing="10">
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+
+                <TitledPane text="Bestellinformationen" collapsible="false">
+                    <GridPane hgap="10" vgap="6" style="-fx-padding: 8px;">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="120" prefWidth="120"/>
+                            <ColumnConstraints minWidth="200" hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Bestellnummer:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <HBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label fx:id="bestellnummerJahr" text="2025-" style="-fx-font-weight: bold;"/>
+                            <TextField fx:id="bestellnummerBuchstaben" prefWidth="65" promptText="BBBB"
+                                       maxWidth="65" style="-fx-text-transform: uppercase;"/>
+                            <Label text="-"/>
+                            <TextField fx:id="bestellnummerZiffern" prefWidth="65" promptText="ZZZZ" maxWidth="65"/>
+                        </HBox>
+                    </GridPane>
+                </TitledPane>
+
+                <TitledPane text="Weindetails" collapsible="false">
+                    <GridPane hgap="10" vgap="6" style="-fx-padding: 8px;">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="120" prefWidth="120"/>
+                            <ColumnConstraints minWidth="200" hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Name: *" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="weinName" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                   promptText="z.B. Riesling Spaetlese"/>
+
+                        <Label text="Jahrgang: *" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <Spinner fx:id="jahrgang" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                                 editable="true" prefWidth="90"/>
+
+                        <Label text="Farbe: *" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <HBox spacing="12" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                            <RadioButton fx:id="farbeWeiss" text="Weiss" selected="true">
+                                <toggleGroup>
+                                    <ToggleGroup fx:id="farbeGroup"/>
+                                </toggleGroup>
+                            </RadioButton>
+                            <RadioButton fx:id="farbeRot" text="Rot" toggleGroup="$farbeGroup"/>
+                            <RadioButton fx:id="farbeRose" text="Rose" toggleGroup="$farbeGroup"/>
+                        </HBox>
+                    </GridPane>
+                </TitledPane>
+
+                <TitledPane text="Herkunft" collapsible="false">
+                    <GridPane hgap="10" vgap="6" style="-fx-padding: 8px;">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="120" prefWidth="120"/>
+                            <ColumnConstraints minWidth="200" hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Herkunftsland: *" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <ComboBox fx:id="herkunftsland" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                  prefWidth="200" promptText="Bitte waehlen..."/>
+
+                        <Label text="Anbaugebiet: *" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <ComboBox fx:id="anbaugebiet" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                                  prefWidth="200" promptText="Erst Land waehlen..."/>
+                    </GridPane>
+                </TitledPane>
+
+                <TitledPane text="Eigenschaften" collapsible="false">
+                    <GridPane hgap="10" vgap="6" style="-fx-padding: 8px;">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="120" prefWidth="120"/>
+                            <ColumnConstraints minWidth="200" hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Alkoholgehalt: *" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <HBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="0" alignment="CENTER_LEFT">
+                            <Spinner fx:id="alkoholgehalt" editable="true" prefWidth="80"/>
+                            <Label text="Vol%"/>
+                            <CheckBox fx:id="alkoholfrei" text="alkoholfrei"/>
+                        </HBox>
+
+                        <Label text="Zusatzstoffe:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <HBox spacing="15" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <CheckBox fx:id="sulfite" text="Enthaelt Sulfite" selected="true"/>
+                            <CheckBox fx:id="vegan" text="Vegan"/>
+                        </HBox>
+                    </GridPane>
+                </TitledPane>
+
+            </VBox>
+
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+
+                <TitledPane text="Flasche und Preis" collapsible="false">
+                    <GridPane hgap="10" vgap="6" style="-fx-padding: 8px;">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="120" prefWidth="120"/>
+                            <ColumnConstraints minWidth="100" prefWidth="100"/>
+                            <ColumnConstraints minWidth="100" prefWidth="100" hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Flaschengroesse: *" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <ComboBox fx:id="flaschengroesse" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                  GridPane.columnSpan="2" prefWidth="130" promptText="Waehlen..."/>
+
+                        <Label text="Preis/Flasche: *" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                               style="-fx-font-weight: bold;"/>
+                        <Label text="Brutto" GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                        <Label text="Netto" GridPane.columnIndex="2" GridPane.rowIndex="1" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+
+                        <Label text="" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <HBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="2" alignment="CENTER_LEFT">
+                            <TextField fx:id="preisBrutto" prefWidth="70" text="0.00" alignment="CENTER_RIGHT"/>
+                            <Label text="EUR" style="-fx-font-size: 10px;"/>
+                        </HBox>
+                        <HBox spacing="3" GridPane.columnIndex="2" GridPane.rowIndex="2" alignment="CENTER_LEFT">
+                            <TextField fx:id="preisNetto" prefWidth="70" text="0.00" alignment="CENTER_RIGHT"/>
+                            <Label text="EUR" style="-fx-font-size: 10px;"/>
+                        </HBox>
+
+                        <Label text="Literpreis: *" GridPane.columnIndex="0" GridPane.rowIndex="3"
+                               style="-fx-font-weight: bold;"/>
+                        <Label text="Brutto" GridPane.columnIndex="1" GridPane.rowIndex="3" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                        <Label text="Netto" GridPane.columnIndex="2" GridPane.rowIndex="3" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+
+                        <Label text="" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                        <HBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="4" alignment="CENTER_LEFT">
+                            <TextField fx:id="literpreisBrutto" prefWidth="70" text="0.00" alignment="CENTER_RIGHT"/>
+                            <Label text="EUR/L" style="-fx-font-size: 10px;"/>
+                        </HBox>
+                        <HBox spacing="3" GridPane.columnIndex="2" GridPane.rowIndex="4" alignment="CENTER_LEFT">
+                            <TextField fx:id="literpreisNetto" prefWidth="70" text="0.00" alignment="CENTER_RIGHT"/>
+                            <Label text="EUR/L" style="-fx-font-size: 10px;"/>
+                        </HBox>
+                    </GridPane>
+                </TitledPane>
+
+                <TitledPane text="Bemerkungen (optional)" collapsible="false">
+                    <VBox spacing="5" style="-fx-padding: 8px;">
+                        <TextArea fx:id="bemerkungen" prefRowCount="14" wrapText="true"
+                                  promptText="Zusaetzliche Anmerkungen..."/>
+                    </VBox>
+                </TitledPane>
+
+            </VBox>
+        </HBox>
+
+    </VBox>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 10px; -fx-background-color: #f0f0f0;"
+          AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+        <Button fx:id="abbrechenButton" text="Abbrechen" prefWidth="100" prefHeight="30"
+                cancelButton="true"/>
+        <Button fx:id="hinzufuegenButton" text="Hinzufuegen" prefWidth="100" prefHeight="30"
+                defaultButton="true" style="-fx-font-weight: bold;"/>
+    </HBox>
+</AnchorPane>
